@@ -12,7 +12,10 @@
 
 ### 2. Composition
 * ROS2 component is similar to ROS1 nodelet. 
-* With components, it's easy to add lifecycle to a node. 
+* With components, it's easy to 
+    1. Add common concepts like lifecycle to an existing node. 
+    2. Run multiple nodes in separate processes (easy to debug individual nodes)
+    3. Run multiple nodes in a single process (for efficient communication - Intra Process Communication)
 * Multiple components can be registered in the same shared library.
 * Reference - [https://docs.ros.org/en/foxy/Concepts/About-Composition.html#writing-a-component](https://docs.ros.org/en/foxy/Concepts/About-Composition.html#writing-a-component)
 
@@ -28,6 +31,7 @@
 
 ### 4. Message filters
 * Message filters have a policy defined for each filter. These filters take messages as input and depending upon this policy, they may or may not output the message at a later point in time.
-* Example - time synchronizer takes messages from multiple sources and outputs if all the received messages have the same timestamp.
+* Example - time synchronizer takes messages from multiple sources and outputs if all the received messages have the same timestamp. With C++ we can synchronize up to 9 channels.
 * Each filter has different input and output types. So, not all filters are inter-connectable.
 * Reference - [https://github.com/ros2/message_filters/blob/master/include/message_filters/time_synchronizer.h](https://github.com/ros2/message_filters/blob/master/include/message_filters/time_synchronizer.h)
+
