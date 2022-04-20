@@ -8,6 +8,7 @@
 * Transition states (intermediate states) indicate if the transition between two states is successful.
 * In a service client lifecycle, an external user can control the lifecycle of the nodes
 * Application - For some devices which take a long booting time such as laser or camera, we can perform activities in their configuring state.
+* currently, subscriber is not provided by the Lifecycle class.
 * Reference - [https://github.com/ros2/demos/blob/foxy/lifecycle/README.rst](https://github.com/ros2/demos/blob/foxy/lifecycle/README.rst)
 
 ### 2. Composition
