@@ -36,3 +36,7 @@
 * Example - time synchronizer takes messages from multiple sources and outputs if all the received messages have the same timestamp. With C++ we can synchronize up to 9 channels.
 * Each filter has different input and output types. So, not all filters are inter-connectable.
 * Reference - [https://github.com/ros2/message_filters/blob/master/include/message_filters/time_synchronizer.h](https://github.com/ros2/message_filters/blob/master/include/message_filters/time_synchronizer.h)
+
+
+
+## Helpful links from ROS answers:
