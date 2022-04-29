@@ -1,5 +1,35 @@
 # Welcome to the ss22-ros2-perception wiki!
 
+## ROS2 Missing features
+
+### 1. PCL
+
+* PCL library is not ported completely.
+* Open issue: https://github.com/ros-perception/perception_pcl/issues/225
+* https://github.com/mikeferguson/ros2_cookbook/blob/main/rclcpp/pcl.md
+
+### 2. Message filters
+
+* Message filters are not compatible with the Lifecycle Nodes (in Foxy)
+* 
+
+### 3. Lifecycle
+
+* Automatic transition of lifecycle entities when node transitions: https://github.com/ros2/rclcpp/pull/1863 (humble)
+* https://github.com/ros2/rclcpp/pull/1836
+
+## Resources
+
+* Dynamic parameters: https://github.com/mikeferguson/ros2_cookbook/blob/main/rclcpp/parameters.md
+* tf2 - message filters - lifecycle node support: https://github.com/ros2/geometry2/pull/108
+
+## Helpful links from ROS answers:
+
+* Difference between ROS2 spin_some, spin_once, and spin_until_future: https://answers.ros.org/question/296480/functional-difference-between-ros2-spin_some-spin_once-and-spin_until_future/ 
+
+* Non-blocking keyboard inputs: 
+https://answers.ros.org/question/63491/keyboard-key-pressed/
+
 ## Summary of some important concepts in ROS2:
 
 ### 1. Lifecycle nodes:
@@ -39,9 +69,4 @@
 
 
 
-## Helpful links from ROS answers:
 
-* Difference between ROS2 spin_some, spin_once, and spin_until_future: https://answers.ros.org/question/296480/functional-difference-between-ros2-spin_some-spin_once-and-spin_until_future/ 
-
-* Non-blocking keyboard inputs: 
-https://answers.ros.org/question/63491/keyboard-key-pressed/
