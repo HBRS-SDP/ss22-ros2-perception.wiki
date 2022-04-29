@@ -42,3 +42,5 @@
 ## Helpful links from ROS answers:
 
 * Difference between ROS2 spin_some, spin_once, and spin_until_future: https://answers.ros.org/question/296480/functional-difference-between-ros2-spin_some-spin_once-and-spin_until_future/ 
+
+* Non-blocking keyboard inputs: https://answers.ros.org/question/63491/keyboard-key-pressed/
