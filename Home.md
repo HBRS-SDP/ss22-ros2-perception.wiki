@@ -11,7 +11,7 @@
 ### 2. Message filters
 
 * Message filters are not compatible with the Lifecycle Nodes (in Foxy)
-* 
+* Featured added in Humble: https://github.com/ros2/message_filters/commit/a3e415f0f549655f49a671cf04d57e68e2bdbb77
 
 ### 3. Lifecycle
 
