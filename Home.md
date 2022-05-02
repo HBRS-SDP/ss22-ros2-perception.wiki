@@ -30,6 +30,9 @@
 * Non-blocking keyboard inputs: 
 https://answers.ros.org/question/63491/keyboard-key-pressed/
 
+* VS Code setup for ROS:
+https://answers.ros.org/question/346258/vs-code-cant-find-the-headerfiles-even-when-workspace-compiles-without-error/
+
 ## Summary of some important concepts in ROS2:
 
 ### 1. Lifecycle nodes:
