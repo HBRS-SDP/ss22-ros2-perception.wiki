@@ -1,0 +1,14 @@
+## Resources
+
+* Dynamic parameters: https://github.com/mikeferguson/ros2_cookbook/blob/main/rclcpp/parameters.md
+* tf2 - message filters - lifecycle node support: https://github.com/ros2/geometry2/pull/108
+
+## Helpful links from ROS answers:
+
+* Difference between ROS2 spin_some, spin_once, and spin_until_future: https://answers.ros.org/question/296480/functional-difference-between-ros2-spin_some-spin_once-and-spin_until_future/ 
+
+* Non-blocking keyboard inputs: 
+https://answers.ros.org/question/63491/keyboard-key-pressed/
+
+* VS Code setup for ROS:
+https://answers.ros.org/question/346258/vs-code-cant-find-the-headerfiles-even-when-workspace-compiles-without-error/
