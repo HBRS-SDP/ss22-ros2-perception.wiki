@@ -33,6 +33,17 @@ https://answers.ros.org/question/63491/keyboard-key-pressed/
 * VS Code setup for ROS:
 https://answers.ros.org/question/346258/vs-code-cant-find-the-headerfiles-even-when-workspace-compiles-without-error/
 
+## Process flow
+
+* on_configure()
+  * `image_sub_` and `cloud_sub_ `starts subscribing to the respective topics.
+  * `msg_sync_` is initialized, but callback is not registered.
+* on_activate()
+  * `msg_sync_` callback is registered, and the data is synchronized from subscribers and sent to further processing.
+* on_deactivate()
+  * `image_sub_` and `cloud_sub_` are unsubscribed.
+  * `msg_sync_` is reset.
+
 ## Summary of some important concepts in ROS2:
 
 ### 1. Lifecycle nodes:
