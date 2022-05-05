@@ -2,6 +2,8 @@
 
 ## Process flow
 
+**multimodal_object_recognition** node
+
 * on_configure()
   * `image_sub_` and `cloud_sub_ `starts subscribing to the respective topics.
   * `msg_sync_` is initialized, but callback is not registered.
