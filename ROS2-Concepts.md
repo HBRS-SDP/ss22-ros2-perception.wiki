@@ -7,7 +7,7 @@
 * In a service client lifecycle, an external user can control the lifecycle of the nodes
 * Application - For some devices which take a long booting time such as laser or camera, we can perform activities in their configuring state.
 * currently, subscriber is not provided by the Lifecycle class.
-<img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/ROS2_lifecycle.png" width="540" height="360">
+<img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/ROS2_lifecycle.png" >
 * Reference - [https://github.com/ros2/demos/blob/foxy/lifecycle/README.rst](https://github.com/ros2/demos/blob/foxy/lifecycle/README.rst)
 
 ### 2. Composition
