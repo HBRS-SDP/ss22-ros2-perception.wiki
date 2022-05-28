@@ -15,3 +15,7 @@
 
 * Automatic transition of lifecycle entities when node transitions: https://github.com/ros2/rclcpp/pull/1863 (humble)
 * https://github.com/ros2/rclcpp/pull/1836
+
+### 4. cv_bridge import issue
+
+* https://github.com/HBRS-SDP/ss22-ros2-perception/issues/13
