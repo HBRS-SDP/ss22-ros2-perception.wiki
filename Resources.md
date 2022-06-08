@@ -23,3 +23,6 @@ https://answers.ros.org/question/355985/global-logger-for-logging-without-a-node
 
 * tf2 lookup transform get latest transform:
 https://answers.ros.org/question/397976/ros2-lookuptransform-to-get-latest-transform/
+
+* What is ConstPtr:
+https://answers.ros.org/question/212857/what-is-constptr/
