@@ -15,6 +15,9 @@ https://answers.ros.org/question/63491/keyboard-key-pressed/
 * VS Code setup for ROS:
 https://answers.ros.org/question/346258/vs-code-cant-find-the-headerfiles-even-when-workspace-compiles-without-error/
 
+* ROS2 time handling:
+https://answers.ros.org/question/287946/ros-2-time-handling/
+
 * RCLCPP Global Logger without node:
 https://answers.ros.org/question/355985/global-logger-for-logging-without-a-node/
 
