@@ -5,4 +5,4 @@
 
   2. for boost:\
      `typedef PointCloud::Ptr PointCloudBSPtr;`\
-     `typedef const PointCloud::Ptr PointCloudConstBSPtr;`\
+     `typedef PointCloud::ConstPtr PointCloudConstBSPtr;`\
