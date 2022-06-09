@@ -4,8 +4,7 @@
 * Launch file: https://docs.ros.org/en/foxy/Tutorials/Launch/Using-ROS2-Launch-For-Large-Projects.html
 * tf2 - message filters - lifecycle node support: https://github.com/ros2/geometry2/pull/108
 * tf2 tutorials: http://wiki.ros.org/tf2/Tutorials
-* Delete commits from a branch in Git: https://stackoverflow.com/questions/1338728/delete-commits-from-a-branch-in-git
-* To roll back to any specific commit:
+* To roll back to any specific commit: https://stackoverflow.com/questions/1338728/delete-commits-from-a-branch-in-git
    1. `git reset --hard <sha1-commit-id>`
    2. `git push origin HEAD --force`
 
