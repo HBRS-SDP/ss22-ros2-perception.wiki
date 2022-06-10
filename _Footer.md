@@ -1,2 +1,0 @@
-* Points to re-check in multimodal_object_recognition.cpp:
-> * Publish debug function : cluster_visualizer_pc_ and cluster_visualizer_rgb_ publishers - PointT was removed from the publish statements. Commented line still shows original.
