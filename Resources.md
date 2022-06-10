@@ -29,3 +29,7 @@ https://answers.ros.org/question/397976/ros2-lookuptransform-to-get-latest-trans
 
 * What is ConstPtr:
 https://answers.ros.org/question/212857/what-is-constptr/
+
+* Debug ROS2 nodes:
+https://answers.ros.org/question/267261/how-can-i-run-ros2-nodes-in-a-debugger-eg-gdb/
+
