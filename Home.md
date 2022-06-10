@@ -4,12 +4,16 @@
 
 > Note: Make sure to source the ROS rolling and devel in all the terminals
 
+### **Camera feed**
+
 **Step 1:**
 
 * If running in the simulation, run the bag file in loop in terminal 1 using the command below:
 ```
 ros2 bag play -l bag_files/test_bagfile_#
 ```
+
+### **multimodal_object_recognition** node
 
 **Step 2:**
 
@@ -19,7 +23,7 @@ ros2 launch mir_object_recognition multimodal_object_recognition.launch.py
 ```
 * Once the node is launch is up and running, move to step 3
 
-### **multimodal_object_recognition** node
+Structure:
 
 * on_configure()
   * `image_sub_` and `cloud_sub_ `starts subscribing to the respective topics.
