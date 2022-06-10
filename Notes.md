@@ -6,3 +6,6 @@
   2. for boost:\
      `typedef PointCloud::Ptr PointCloudBSPtr;`\
      `typedef PointCloud::ConstPtr PointCloudConstBSPtr;`\
+
+* Points to re-check in multimodal_object_recognition.cpp:
+     1. Publish debug function : cluster_visualizer_pc_ and cluster_visualizer_rgb_ publishers - PointT was removed from the publish statements. Commented line still shows original.
