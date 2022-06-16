@@ -43,12 +43,12 @@ Structure:
 * Run the lifecycle_controller in terminal 3 using the command below.
 
 ```
-ros2 run mir_object_recognition lifecycle_controller 
+ros2 run lifecycle_controller lifecycle_controller 
 ```
 * lifecycle_controller is by default set to work with multimodal_object_recognition (mmor) node.
 * If you want to configure it for a different node:
 ```
-ros2 run mir_object_recognition lifecycle_controller --ros-args -p lifecycle_node_name:=node_name
+ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=node_name
 ```
 * After running the lifecycle_controller we can see the following output as shown below.
 
@@ -78,7 +78,7 @@ ros2 run mir_object_recognition lifecycle_controller --ros-args -p lifecycle_nod
 ```
 ros2 run rqt_reconfigure rqt_reconfigure
 ```
-* Click 'Enter' after chaning any input field values.
+* Click 'Enter' after changing any input field values.
 
 ### **Visualization**
 
