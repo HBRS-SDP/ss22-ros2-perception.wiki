@@ -32,7 +32,8 @@
           
           ```
           sudo apt install ros-rolling-diagnostic-updater
-          sudo apt install ros-rolling-xacro      
+          sudo apt install ros-rolling-xacro
+          sudo apt install ros-rolling-cv-bridge      
           ```
 
 
