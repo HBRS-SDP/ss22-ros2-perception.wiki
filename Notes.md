@@ -15,4 +15,27 @@
      1. The main ROS2 repository for Intel RealSense is [here](https://github.com/IntelRealSense/realsense-ros/tree/ros2-beta) 
      2. Install the latest Intel RealSense SDK 2.0 by using option 1 in the link above ( i.e. install from [Linux Debian Installation Guide](https://github.com/IntelRealSense/librealsense/blob/master/doc/distribution_linux.md#installing-the-packages))
      3. Follow the installation steps 3-6 from the same ROS2 repository
+     4. Common issues:
+         
+         1. In step 4, after running the below command we might get the following error
+          ```
+          $ rosdep install -i --from-path src --rosdistro $ROS_DISTRO --skip-keys=librealsense2 -y
+          ```
+            
+          ```
+          ERROR: the following packages/stacks could not have their rosdep keys resolved to system dependencies:
+          realsense2_camera: No definition of [diagnostic_updater] for OS version [focal]
+          realsense2_description: No definition of [xacro] for OS version [focal]
+          ```
+          Working solution:
+          manually install the packages via apt as shown below
+          
+          ```
+          sudo apt install ros-rolling-diagnostic-updater
+          sudo apt install ros-rolling-xacro      
+          ```
+
+
+
+          
 
