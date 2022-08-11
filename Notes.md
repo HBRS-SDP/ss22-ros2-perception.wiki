@@ -10,3 +10,9 @@
 * Points to re-check in multimodal_object_recognition.cpp:
      1. Publish debug function : cluster_visualizer_pc_ and cluster_visualizer_rgb_ publishers - PointT was removed from the publish statements. Commented line still shows original.
      2. Datacollection : code written in main node in recognize point cloud function, and parameter defined in constructor. move them once inheritance between nodes is figured out. 
+
+* Intel RealSense package setup:
+     1. The main ROS2 repository for Intel RealSense is [here](https://github.com/IntelRealSense/realsense-ros/tree/ros2-beta) 
+     2. Install the latest Intel RealSense SDK 2.0 by using option 1 in the link above ( i.e. install from [Linux Debian Installation Guide](https://github.com/IntelRealSense/librealsense/blob/master/doc/distribution_linux.md#installing-the-packages))
+     3. Follow the installation steps 3-6 from the same ROS2 repository
+
