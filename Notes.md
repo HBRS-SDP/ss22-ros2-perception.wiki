@@ -15,9 +15,19 @@
      1. The main ROS2 repository for Intel RealSense is [here](https://github.com/IntelRealSense/realsense-ros/tree/ros2-beta) 
      2. Install the latest Intel RealSense SDK 2.0 by using option 1 in the link above ( i.e. install from [Linux Debian Installation Guide](https://github.com/IntelRealSense/librealsense/blob/master/doc/distribution_linux.md#installing-the-packages))
      3. Follow the installation steps 3-6 from the same ROS2 repository
-     4. Common issues:
+     4. After successful build run the below command to check 
+        ```
+          ros2 launch realsense2_camera rs_launch.py depth_module.profile:=1280x720x30 pointcloud.enable:=true
+        ```
+     5. Relevant topics to subscribe 
+        ```
+          /camera/color/camera_info
+          /camera/color/image_raw
+          /camera/depth/color/points
+        ```
+     5. Common issues:
          
-         1. In step 4, after running the below command we might get the following error
+         1. In step 4(In installation instructions) , after running the below command we might get the following error
           ```
           $ rosdep install -i --from-path src --rosdistro $ROS_DISTRO --skip-keys=librealsense2 -y
           ```
