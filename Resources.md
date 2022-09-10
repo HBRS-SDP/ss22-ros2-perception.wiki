@@ -7,6 +7,7 @@
 * To roll back to any specific commit: https://stackoverflow.com/questions/1338728/delete-commits-from-a-branch-in-git
    1. `git reset --hard <sha1-commit-id>`
    2. `git push origin HEAD --force`
+* QoS signature definition - https://surfertas.github.io/ros2/2019/08/17/ros2-qos.html
 
 ## Helpful links from ROS answers:
 
