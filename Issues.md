@@ -19,7 +19,12 @@
 ### 4. Composition
 * Currently there is no method available for a component to unload itself from a container, and this has to be done via command line interface. 
 
-### 5. Realsense camera node
+### 5. Dynamic parameters
+* No support to add parameter descriptions in YAML file. [Issue](https://github.com/HBRS-SDP/ss22-ros2-perception/issues/39)
+* No support to group parameters in rqt reconfigure. [Issue](https://github.com/HBRS-SDP/ss22-ros2-perception/issues/45)
+
+
+### 6. Realsense camera node
 
 
 * In the installation instructions (in Wiki/notes section), after running the below command
