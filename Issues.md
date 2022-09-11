@@ -16,6 +16,5 @@
 * Automatic transition of lifecycle entities when node transitions: https://github.com/ros2/rclcpp/pull/1863 (humble)
 * https://github.com/ros2/rclcpp/pull/1836
 
-### 4. cv_bridge import issue
-
-* https://github.com/HBRS-SDP/ss22-ros2-perception/issues/13
+### 4. Composition
+* Currently there is no method available for a component to unload itself from a container, and this has to be done via command line interface. 
