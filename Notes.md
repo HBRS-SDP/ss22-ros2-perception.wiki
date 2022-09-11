@@ -45,12 +45,6 @@
           sudo apt install ros-rolling-xacro
           sudo apt install ros-rolling-cv-bridge      
           ```
-* Composition in ROS2:
-
-    In ROS2, the recommended way of coding is using something akin to a nodelet, called a Component. These components are built into a shared library, and are then loaded by a container process at runtime. One main advantage of composition is that the deployment of the components will be a run-time decision and will give the operator more freedom in choosing between running the different nodes/components in different processes for debugging and fault isolation, and running in the same process for reduced overhead and efficient intraprocess communication.
-
-    In this package, we follow this recommendation and have defined the multimodal object recognition node as well as the data collector node as components and calling it via the executor defined in the corresponding launch files.
-
 * Data collector node:
 
     The data collector node, or rather, a component, is written as a separate executable, in order to provide the user the functionality of recording the pointcloud and the RGB image information from the multimodal object recognition node, but without executing all the other functionalities included in it, like the RGB and pointcloud based object recognition. The current application of this component is limited to being a minimal version of the mmor node that can be executed to store the pointcloud and RGB image, but additional applications are being considered.
