@@ -132,22 +132,44 @@ rviz2
 ```
 * Once the rviz is open, load the `~/mir_object_recognition/src/mir_object_recognition/ros/rviz/mir_object_recognition.rviz` file to view the recognized objects and their poses.
 
-
+### Recognition
 **Step 9:**
 
 To perform RGB object recognition, follow the steps below:
    
-* The mmor node will be in `unconfigured` state by default.
+* The `mmor` node will be in `unconfigured` state by default.
 * Change the state to Inactive by entering `C` in the `lifecycle_controller` terminal, during which all the parameters, publishers, subscribers and other configurations take place.
-* We are disabling the PointCloud recognizer in the dynamic parameters as we don't have a model for it for now.
+* We are disabling the PointCloud (PC) recognizer in the dynamic parameters as we don't have a model for it for now.
 * We are also disabling the `roi` to visualize all the objects detected in the field of view.
 * We enable the `debug` mode to visualize the RGB recognizer output, bounding boxes, object clusters, and object poses in the RVIZ.
 * Refresh the `rqt_reconfigure` gui to see the updated parameters.
 * To start processing the data, change the `mmor` node state to Active by entering `A` in the `lifecycle_controller` terminal.
-* The `mmor` node then process the image and point cloud data and publishes the recognized objects list, along with their poses and bounding boxes.
-* The object recognition from RGB recognizer, bounding boxes and poses from pointcloud can be visualized in `rviz2`.
+* The `mmor` node starts subscribing to the `image` and `cloud` topics from the `RGB-D` camera.
+* A message filter will synchronize the image and cloud topics based on the timestamp. Once the image and cloud are synchronized, a callback will be triggered.
+* The pointcloud is transformed to the target frame_id.
+* The transformed cloud is then used to:
+  * Fit a plane using RANSAC.
+  * Find the clusters based on tunable parameters.
+  * Fit bounding boxes to those clusters.
+  * Get workspace height.
+* Publish the clustered pointclouds and the image to the PC and RGB recognizers respectively.
+* The pc recognizer will give the recognized object list which contains object name, pose, bounding box. (as of now this is not tested in this codebase due to lack of pc recognition models with us).
+* The RGB recognizer used here is based on YOLOv5 from [b-it-bots](https://github.com/b-it-bots/mas_industrial_robotics/pull/257).
+* The RGB recognizer will give the recognized object list which contains object name, bounding box, roi (region of interest).
+* The roi information from RGB recognizer is then used to find the respected clusters from the pointcloud.
+* Once the clusters for each recognized objects from RGB are extracted, they are used to find the pose of the objects using PCA.
+* Both recognized object list from RGB and PC are combined into one object list.
+* Based on the reachability of the robot arm, the objects which are outside of roi will be named as decoy.
+* Then the poses of all the objects are adjusted:
+  * pitch is set to 0 to do a top-pick.
+  * for round objects, yaw is ignored.
+  * for heavy objects, pose is adjusted to account for the center of gravity.
+* Now, the combined object list is published to the object list merger (in case of recognized list from PC and RGB), which merged objects from PC and RGB recognizer into one single list and stores it in the knowledge-base.
+* When the debug mode is enabled, the `mmor` node will publish the bounding boxes from segmentation, RGB and PC object clusters, and RGB and PC pose arrays of all objects.
 * To terminate the `mmor` node, enter `X` in the `lifecycle_controller` terminal, which will shut down the node.
 
+### Data collection
+* TODO
 
 ## **CLI commands for composition**
 
