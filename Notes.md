@@ -52,10 +52,35 @@ A ROS 2 node can register two different sorts of callbacks to be notified when p
 
 Example:
 
-![parameter callback](https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/parameter_callback.png)
+```
+rcl_interfaces::msg::ParameterDescriptor debug_mode_descriptor;
+debug_mode_descriptor.description = "Debug mode";
+debug_mode_descriptor.type = rcl_interfaces::msg::ParameterType::PARAMETER_BOOL;
+this->declare_parameter("debug_mode", true, debug_mode_descriptor);
+this->get_parameter("debug_mode", debug_mode_);
+```
 
 ### rqt_reconfigure 
 rqt_reconfigure provides a way to adjust parameters during the run-time, with the help of a graphical user interface.
-![dynamic parameters in rqt reconfigure](https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/rqt_reconfigure.jpeg)
+```
+rcl_interfaces::msg::SetParametersResult
+  MultiModalObjectRecognitionROS::parametersCallback(
+      const std::vector<rclcpp::Parameter> &parameters)
+  {
+    rcl_interfaces::msg::SetParametersResult result;
+    result.successful = true;
+    result.reason = "success";
+
+    for (const auto &param : parameters)
+    {
+      RCLCPP_INFO(this->get_logger(), "Value of param %s changed to %s", param.get_name().c_str(), param.value_to_string().c_str());
+      if (param.get_name() == "debug_mode")
+      {
+        this->debug_mode_ = param.get_value<bool>();
+      }
+    }
+    return result;
+  }
+```
 
 For additional details visit [ROS2 parameters documentation.](https://docs.ros.org/en/rolling/Concepts/About-ROS-2-Parameters.html).
