@@ -26,27 +26,7 @@ ros2 launch realsense2_camera rs_launch.py depth_module.profile:=1280x720x30 poi
 /camera/color/image_raw
 /camera/depth/color/points
 ```
-6. Common issues:
 
-In the installation instructions, after running the below command we might get the following error
-```
-$ rosdep install -i --from-path src --rosdistro $ROS_DISTRO --skip-keys=librealsense2 -y
-```
-we might get the following error
-
-```
-ERROR: the following packages/stacks could not have their rosdep keys resolved to system dependencies:
-realsense2_camera: No definition of [diagnostic_updater] for OS version [focal]
-realsense2_description: No definition of [xacro] for OS version [focal]
-```
-Working solution:
-manually install the packages via apt as shown below
-
-```
-sudo apt install ros-rolling-diagnostic-updater
-sudo apt install ros-rolling-xacro
-sudo apt install ros-rolling-cv-bridge      
- ```
 ## Data collector node:
 
 * The data collector node, or rather, a component, is written as a separate executable, in order to provide the user the functionality of recording the pointcloud and the RGB image information from the multimodal object recognition node, but without executing all the other functionalities included in it, like the RGB and pointcloud based object recognition. The current application of this component is limited to being a minimal version of the mmor node that can be executed to store the pointcloud and RGB image, but additional applications are being considered.
