@@ -44,14 +44,6 @@ The initial parameter values can be set when executing the node using YAML files
 A node must by default declare every parameter that it will take in throughout its existence. In this project, in [parameters.cpp](https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/mir_object_recognition/ros/src/multimodal_object_recognition_parameters.cpp) file, all dynamic parameters are declared in function `MultiModalObjectRecognitionROS::declare_all_parameters()`.
 
 Example:
-
-![parameter declaration](https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/dynamic_parameter_declaration.png)
-
-### Parameter callbacks
-A ROS 2 node can register two different sorts of callbacks to be notified when parameters change. The first type callback is called a "set parameter" callback, while the second type is called an "on parameter event" callback. The `multimodal_object_recognition` node registers for "set parameter" callback type. The Function `MultiModalObjectRecognitionROS::parametersCallback()` in [parameters.cpp](https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/mir_object_recognition/ros/src/multimodal_object_recognition_parameters.cpp) file performs parameter callbacks.
-
-Example:
-
 ```
 rcl_interfaces::msg::ParameterDescriptor debug_mode_descriptor;
 debug_mode_descriptor.description = "Debug mode";
@@ -60,8 +52,11 @@ this->declare_parameter("debug_mode", true, debug_mode_descriptor);
 this->get_parameter("debug_mode", debug_mode_);
 ```
 
-### rqt_reconfigure 
-rqt_reconfigure provides a way to adjust parameters during the run-time, with the help of a graphical user interface.
+
+### Parameter callbacks
+A ROS 2 node can register two different sorts of callbacks to be notified when parameters change. The first type callback is called a "set parameter" callback, while the second type is called an "on parameter event" callback. The `multimodal_object_recognition` node registers for "set parameter" callback type. The Function `MultiModalObjectRecognitionROS::parametersCallback()` in [parameters.cpp](https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/mir_object_recognition/ros/src/multimodal_object_recognition_parameters.cpp) file performs parameter callbacks.
+
+Example:
 ```
 rcl_interfaces::msg::SetParametersResult
   MultiModalObjectRecognitionROS::parametersCallback(
@@ -82,5 +77,10 @@ rcl_interfaces::msg::SetParametersResult
     return result;
   }
 ```
+
+
+### rqt_reconfigure 
+rqt_reconfigure provides a way to adjust parameters during the run-time, with the help of a graphical user interface.
+![dynamic parameters in rqt reconfigure](https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/rqt_reconfigure.jpeg)
 
 For additional details visit [ROS2 parameters documentation.](https://docs.ros.org/en/rolling/Concepts/About-ROS-2-Parameters.html).
