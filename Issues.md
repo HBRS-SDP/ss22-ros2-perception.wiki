@@ -18,3 +18,6 @@
 
 ### 4. Composition
 * Currently there is no method available for a component to unload itself from a container, and this has to be done via command line interface. 
+
+### 5. Realsense camera node
+* Currently there is no method available for a component to unload itself from a container, and this has to be done via command line interface. 
