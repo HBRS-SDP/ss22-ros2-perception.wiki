@@ -11,12 +11,9 @@
 * Reference - [https://github.com/ros2/demos/blob/foxy/lifecycle/README.rst](https://github.com/ros2/demos/blob/foxy/lifecycle/README.rst)
 
 ### 2. Composition
-* ROS2 component is similar to ROS1 nodelet. 
-* With components, it's easy to 
-    1. Add common concepts like lifecycle to an existing node. 
-    2. Run multiple nodes in separate processes (easy to debug individual nodes)
-    3. Run multiple nodes in a single process (for efficient communication - Intra Process Communication)
-* Multiple components can be registered in the same shared library.
+* In ROS2, the recommended way of coding is using something akin to a nodelet, called a Component. These components are built into a shared library, and are then loaded by a container process at runtime. One main advantage of composition is that the deployment of the components will be a run-time decision and will give the operator more freedom in choosing between running the different nodes/components in different processes for debugging and fault isolation, and running in the same process for reduced overhead and efficient intraprocess communication.
+
+* In this package, we follow this recommendation and have defined the multimodal object recognition node as well as the data collector node as components and calling it via the executor defined in the corresponding launch files.
 * Reference - [https://docs.ros.org/en/foxy/Concepts/About-Composition.html#writing-a-component](https://docs.ros.org/en/foxy/Concepts/About-Composition.html#writing-a-component)
 
 ### 3. Quality of service:
