@@ -91,7 +91,7 @@ ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=mmor
 
 * If the parameter arguments are not given, lifecycle_controller throws a warning and exits as shown below.
 
-<img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_cntrl_out.png" >
+<img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_cntrl_warn.png" >
 
 
 **Step 5:**
