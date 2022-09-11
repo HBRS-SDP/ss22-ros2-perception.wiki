@@ -176,7 +176,23 @@ To perform RGB object recognition, follow the steps below:
 * To terminate the `mmor` node, enter `X` in the `lifecycle_controller` terminal, which will shut down the node.
 
 ### Data collection
-* TODO
+
+* Follow the steps for the camera feed and run either the bagfile or the realsense node. 
+
+* In a new terminal with the workspace sourced, run the launch file for the data collector component
+```
+ros2 launch mir_object_recognition data_collector.launch.py
+```
+
+* In another terminal, run the lifecycle controller node and pass 'data_collector' as the lc_name argument.
+```
+ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=data_collector
+```
+
+* Press C to transition the data_collector component from UNCONFIGURED to INACTIVE state, and then press A to transition it to ACTIVE state. 
+In this state, the component will start saving the pointcloud clusters and the RGB image. By default, the location is the '/tmp/' directory, 
+but if you want to change this, you can provide the desired location in the launchfile.
+
 
 ## **CLI commands for composition**
 
