@@ -88,3 +88,26 @@ Step 6:
 ```
 rviz2
 ```
+
+## **CLI commands for composition**
+
+* To list active components and component container:
+```
+ros2 component list
+```
+
+* To load a component to an active component container:
+```
+ros2 component load /<component_container> <package_name> <namespace>::<component_name> 
+```
+eg:
+```
+ros2 component load /MMOR_container mir_object_recognition perception_namespace::DataCollector 
+```
+* To unload a component:
+```
+ros2 component unload /<component_container> <id_from_component_list>
+```
+eg:
+
+<img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/unloading_component_example.png" >
