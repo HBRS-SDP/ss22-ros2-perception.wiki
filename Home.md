@@ -8,20 +8,57 @@
 
 **Step 1:**
 
+* If using a realsense camera, connect the camera to your system where you are running this codebase and run the following command in terminal 1:
+```
+ros2 launch realsense2_camera rs_launch.py pointcloud.enable:=true pointcloud.ordered_pc:=true depth_module.profile:=640x480x30 rgb_camera.profile:=640x480x30
+```
+* The `ros2-beta` branch of `realsense2_camera` package has a bug that doesn't set the `pointcloud.ordered_pc` parameter to true. So, we have to set it manually using the `ros2 param` command.
+```
+ros2 param set /camera pointcloud.ordered_pc true
+```
+* To align the pointcloud depth properly, set the below parameter to true.
+```
+ros2 param set /camera align_depth.enable true
+```
+
+Or
+
 * If running in the simulation, run the bag file in loop in terminal 1 using the command below:
 ```
-ros2 bag play -l bag_files/test_bagfile_#
+ros2 bag play -l bag_files/bag_file_name
 ```
+* If you dont have the bag file, download one from the below link and save it in `~/mir_object_recognition/bag_files`:
+```
+https://drive.google.com/file/d/1okPBwca5MgtF6kc3yL3oOEA8TWGFyu-0/view
+```
+
+**Note:**
+* In order for the object recognition to work properly, the RGB image and the Pointcloud data should be of same size and in sync.
+
+* If you want to collect a bag file and use if for later, use the following command in terminal to record the bag file with the required topics:
+```
+ros2 bag record /camera/color/camera_info /camera/color/image_raw /camera/depth/color/points /clock /tf /tf_static
+```
+
+**Step 2:**
+* If you are using a realsense camera, you have to publish the tf link between the camera and the base_link in another terminal:
+```
+ros2 run tf2_ros static_transform_publisher 0.298 -0.039 0.795 0.0 1.16 -0.055  base_link camera_link
+```
+* Change the tf values according to your camera setup.
+* The tf information is needed while collecting the bag file too.
+* Without tf information between camera_link and base_link, the transformations will not work. 
+
 
 ### **multimodal_object_recognition** node
 
-**Step 2:**
+**Step 3:**
 
 * Run the multimodal_object_recognition launch file in terminal 2 using the command below (make sure to source your workspace).
 ```
 ros2 launch mir_object_recognition multimodal_object_recognition.launch.py 
 ```
-* Once the node is launch is up and running, move to step 3
+* Once the node is launch is up and running, move to step 4
 
 Structure:
 
@@ -38,24 +75,21 @@ Structure:
 
 * lifecycle controller is a simple independent service client used to control a lifecycle node. Please follow the below steps for running.
 
-**Step 3:**
+**Step 4:**
 
 * Run the lifecycle_controller in terminal 3 using the command below.
 
 ```
-ros2 run lifecycle_controller lifecycle_controller 
+ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=mmor
 ```
-* lifecycle_controller is by default set to work with multimodal_object_recognition (mmor) node.
-* If you want to configure it for a different node:
-```
-ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=node_name
-```
+* lifecycle_controller needs the lifecycle node name as a parameter to run. 
+* Here, we are passing `mmor` for our multimodal_object_recognition (mmor) node.
 * After running the lifecycle_controller we can see the following output as shown below.
 
 <img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_cntrl_out.png" >
 
 
-**Step 4:**
+**Step 5:**
 
 * Using the keyboard inputs, we can control the lifecycle_controller by changing states. The current state is also displayed.
 
@@ -72,7 +106,7 @@ ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=node_n
 
 ### **Dynamic parameter reconfigure**
 
-**Step 5:**
+**Step 6:**
 
 * Run the rqt_reconfigure to dynamically change parameters via gui in terminal 4 using the command below:
 ```
@@ -80,14 +114,40 @@ ros2 run rqt_reconfigure rqt_reconfigure
 ```
 * Click 'Enter' after changing any input field values.
 
+### **RGB Recognizer**
+
+**Step 7:**
+
+* Run the RGB recognizer script in terminal 5 using the command below:
+```
+ros2 launch mir_recognizer_scripts rgb_recognizer.launch.py
+```
+
 ### **Visualization**
 
-Step 6:
-
-* Run the rviz2 to view the pointclouds and other relevant data in terminal 5 using the command below:
+**Step 8:**
+* Run the rviz2 to view the object recognition output and other relevant data in terminal 6 using the command below:
 ```
 rviz2
 ```
+* Once the rviz is open, load the `~/mir_object_recognition/src/mir_object_recognition/ros/rviz/mir_object_recognition.rviz` file to view the recognized objects and their poses.
+
+
+**Step 9:**
+
+To perform RGB object recognition, follow the steps below:
+   
+* The mmor node will be in `unconfigured` state by default.
+* Change the state to Inactive by entering `C` in the `lifecycle_controller` terminal, during which all the parameters, publishers, subscribers and other configurations take place.
+* We are disabling the PointCloud recognizer in the dynamic parameters as we don't have a model for it for now.
+* We are also disabling the `roi` to visualize all the objects detected in the field of view.
+* We enable the `debug` mode to visualize the RGB recognizer output, bounding boxes, object clusters, and object poses in the RVIZ.
+* Refresh the `rqt_reconfigure` gui to see the updated parameters.
+* To start processing the data, change the `mmor` node state to Active by entering `A` in the `lifecycle_controller` terminal.
+* The `mmor` node then process the image and point cloud data and publishes the recognized objects list, along with their poses and bounding boxes.
+* The object recognition from RGB recognizer, bounding boxes and poses from pointcloud can be visualized in `rviz2`.
+* To terminate the `mmor` node, enter `X` in the `lifecycle_controller` terminal, which will shut down the node.
+
 
 ## **CLI commands for composition**
 
