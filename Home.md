@@ -60,17 +60,6 @@ ros2 launch mir_object_recognition multimodal_object_recognition.launch.py
 ```
 * Once the node is launch is up and running, move to step 4
 
-Structure:
-
-* on_configure()
-  * `image_sub_` and `cloud_sub_ `starts subscribing to the respective topics.
-  * `msg_sync_` is initialized, but callback is not registered.
-* on_activate()
-  * `msg_sync_` callback is registered, and the data is synchronized from subscribers and sent to further processing.
-* on_deactivate()
-  * `image_sub_` and `cloud_sub_` are unsubscribed.
-  * `msg_sync_` is reset.
-
 ### **lifecycle_controller** node
 
 * lifecycle controller is a simple independent service client used to control a lifecycle node. Please follow the below steps for running.
