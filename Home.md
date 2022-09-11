@@ -1,4 +1,4 @@
-# Welcome to the ss22-ros2-perception wiki!
+# Welcome to the MIR Object Recognition ROS2 Code Base wiki!
 
 ## Process flow
 
