@@ -82,20 +82,25 @@ Structure:
 ```
 ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=mmor
 ```
-* lifecycle_controller needs the lifecycle node name as a parameter to run. 
+* lifecycle_controller needs the lifecycle node name (`lc_name`) as a parameter to run. 
 * Here, we are passing `mmor` for our multimodal_object_recognition (mmor) node.
+* This lifecycle_controller can be used to control any lifecycle node if the services are written according to ROS2 demo [convention](https://github.com/ros2/demos/blob/rolling/lifecycle/src/lifecycle_service_client.cpp#L35).
 * After running the lifecycle_controller we can see the following output as shown below.
+
+<img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_cntrl_out.png" >
+
+* If the parameter arguments are not given, lifecycle_controller throws a warning and exits as shown below.
 
 <img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_cntrl_out.png" >
 
 
 **Step 5:**
-
-* Using the keyboard inputs, we can control the lifecycle_controller by changing states. The current state is also displayed.
+* For the sake of simplicity let us control the `lifecycle_talker` that is available in ROS2 lifecycle [demos](https://github.com/ros2/demos/tree/rolling/lifecycle)
+* Using the keyboard inputs, we can control the lifecycle node by changing states. The current state is also displayed.
 
 <img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_cntrl_state_chng.png" >
 
-* Simultaneously we can observe the activity in the multimodal_object_recognition in terminal 2.
+* Simultaneously we can observe the activity in the lifecycle_talker node.
 
 <img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_talker_out.png" >
 
@@ -103,6 +108,8 @@ ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=mmor
 * If a lifecycle node is not available the following error is displayed. Kill the node and re-run once the lifecycle node is available.
 
 <img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_cntrl_out_error.png" >
+
+* If a lifecycle node is manually killed then the lifecycle_controller must be manually stopped by pressing `T`(terminate).
 
 ### **Dynamic parameter reconfigure**
 
