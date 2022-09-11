@@ -22,7 +22,7 @@
 ### 5. Realsense camera node
 
 
-* In the installation instructions, after running the below command
+* In the installation instructions (in Wiki/notes section), after running the below command
 ```
 $ rosdep install -i --from-path src --rosdistro $ROS_DISTRO --skip-keys=librealsense2 -y
 ```
