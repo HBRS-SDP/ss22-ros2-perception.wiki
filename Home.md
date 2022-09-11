@@ -105,7 +105,7 @@ ros2 run lifecycle_controller lifecycle_controller --ros-args -p lc_name:=mmor
 <img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_talker_out.png" >
 
 
-* If a lifecycle node is not available the following error is displayed. Kill the node and re-run once the lifecycle node is available.
+* If a lifecycle node is not available the following error is displayed. In this case lifecycle_controller is exited after 10 seconds and re-run once the lifecycle node is available.
 
 <img src="https://github.com/HBRS-SDP/ss22-ros2-perception/blob/rolling-devel/images/lc_cntrl_out_error.png" >
 
