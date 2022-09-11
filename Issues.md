@@ -20,4 +20,24 @@
 * Currently there is no method available for a component to unload itself from a container, and this has to be done via command line interface. 
 
 ### 5. Realsense camera node
-* Currently there is no method available for a component to unload itself from a container, and this has to be done via command line interface. 
+
+
+* In the installation instructions, after running the below command we might get the following error
+```
+$ rosdep install -i --from-path src --rosdistro $ROS_DISTRO --skip-keys=librealsense2 -y
+```
+* we might get the following error
+
+```
+ERROR: the following packages/stacks could not have their rosdep keys resolved to system dependencies:
+realsense2_camera: No definition of [diagnostic_updater] for OS version [focal]
+realsense2_description: No definition of [xacro] for OS version [focal]
+```
+* Working solution:
+manually install the packages via apt as shown below
+
+```
+sudo apt install ros-rolling-diagnostic-updater
+sudo apt install ros-rolling-xacro
+sudo apt install ros-rolling-cv-bridge      
+ ```
